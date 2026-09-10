@@ -1,0 +1,10 @@
+import {useEffect,useState} from 'react';
+import {Play,Pause} from 'lucide-react';
+import './learning-library.css';
+export default function PendulumView({points}:{points:[number,number][]}){
+ const [index,setIndex]=useState(0),[playing,setPlaying]=useState(false);
+ useEffect(()=>{setIndex(0);setPlaying(false)},[points]);
+ useEffect(()=>{if(!playing||points.length<2)return;let start:number|null=null;let frame=0;const origin=points[index]?.[0]??0;const tick=(now:number)=>{if(start===null)start=now;const t=origin+(now-start)/1000;let i=points.findIndex(p=>p[0]>=t);if(i<0){i=points.length-1;setPlaying(false)}else frame=requestAnimationFrame(tick);setIndex(i)};frame=requestAnimationFrame(tick);return()=>cancelAnimationFrame(frame)},[playing,points]);
+ if(!points.length)return null;const p=points[Math.min(index,points.length-1)],angle=p[1],x=160+90*Math.sin(angle),y=140-90*Math.cos(angle);
+ return <figure className="pendulum-view"><div className="pendulum-heading"><b>Python이 계산한 움직임</b><span>{p[0].toFixed(2)}초 · {(angle*180/Math.PI).toFixed(1)}°</span></div><svg viewBox="0 0 320 185" role="img" aria-label={`${p[0].toFixed(2)}초, 기울기 ${(angle*180/Math.PI).toFixed(1)}도인 고정 축 진자`}><line x1="160" x2="160" y1="25" y2="140" stroke="#a7b396" strokeDasharray="4 5"/><line x1="110" x2="210" y1="151" y2="151" stroke="#9ba491"/><line x1="160" y1="140" x2={x} y2={y} stroke="#344736" strokeWidth="7" strokeLinecap="round"/><circle cx={x} cy={y} r="13" fill="#b1c96e" stroke="#344736" strokeWidth="2"/><circle cx="160" cy="140" r="7" fill="#344736"/><text x="177" y="32" fill="#637053" fontSize="11">목표 0°</text></svg><div className="pendulum-controls"><button onClick={()=>{if(index===points.length-1)setIndex(0);setPlaying(v=>!v)}}>{playing?<Pause size={15}/>:<Play size={15}/ >}{playing?'일시 정지':'동작 재생'}</button><label><span className="sr-only">진자 시각 선택</span><input type="range" min="0" max={points.length-1} value={index} onChange={e=>{setPlaying(false);setIndex(Number(e.target.value))}}/></label></div><figcaption>고정 축 진자 · 그래프와 같은 계산값을 재생합니다.</figcaption></figure>
+}

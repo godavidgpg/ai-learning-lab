@@ -1,0 +1,13 @@
+import fs from 'node:fs/promises';
+const modules=JSON.parse(await fs.readFile(new URL('../lib/physical-course.json',import.meta.url),'utf8'));
+let md='# Physical AI: 문제에서 시작해 기초까지 내려가는 강의 설계\n\n기준일: 2026-09-10. 대상: Python 무경험자, 노트북만 사용, 이동·균형·보행 연구 지향.\n\n';
+md+='## 어떻게 공부하는가\n\n관심 문제·논문을 먼저 선택한다. 동작을 관찰하고 코드를 수정한다. 막힌 개념을 골라 해당 단원으로 내려간다. 문법·수학까지 필요하면 더 내려간다. 배운 후 부모 개념과 원래 문제로 돌아가 설명하고 수정한다. 기초를 건너뛰었다고 완료 처리하지 않는다.\n\n';
+md+='## 제공 범위\n\n이 문서는 33개 단원·132개 강의의 선수 지식, 상세 목차, 구현 과제, 검증 기준을 정의한다. 전체 강의 본문·영상·시뮬레이션이 구현되었다는 의미가 아니다. 앱의 연결된 Python 실습은 별도 실행 가능하다. Physical AI의 실기기 성능이나 논문 채택을 보장하지 않는다.\n\n';
+md+='## 학습 단계\n\n1. 결과 관찰과 예상\n2. 필요한 개념과 용어를 풀어 설명\n3. 작은 수치 예와 코드 대응\n4. 일부 코드를 직접 작성\n5. 실패 원인 진단과 수정\n6. 예제 없는 독립 과제\n7. 원래 문제에 적용·회상\n\n시간은 고정하지 않는다. 하나의 강의를 여러 번의 학습으로 나눌 수 있다. 독립 과제가 어려우면 관련 선수 단원으로 돌아온다. 고급 문법 전체를 먼저 외우는 대신 실제 저장소에서 만나는 기능을 문서와 테스트로 이해한다.\n\n';
+md+='## 분야별 지도\n\n';
+for(const c of [...new Set(modules.map(m=>m.category))]){md+=`### ${c}\n\n`;for(const m of modules.filter(m=>m.category===c))md+=`- ${m.title}\n`;md+='\n';}
+md+='## 단원별 강의안\n\n';
+for(const m of modules){md+=`### ${m.id} · ${m.title}\n\n- 분야: ${m.category}\n- 선수 지식: ${m.prereq}\n- Physical AI 연결: ${m.bridge}\n- 결과물: ${m.artifact}\n- 단원 통과 기준: ${m.gate}\n\n`;for(const [i,l] of m.lessons.entries()){md+=`#### ${i+1}. ${l.title}\n\n${l.topics.map((t,i)=>`${i+1}. ${t}`).join('\n')}\n\n- 직접 작성할 과제: ${l.task}\n- 이해를 확인할 기준: ${l.check}\n- 고쳐 볼 오류: ${l.failure}\n${l.practice?`- 현재 연결 실습: ${l.practice}\n`:''}\n`;}}
+md+='## 자료\n\n- Harvard CS50P: https://cs50.harvard.edu/python/\n- Python: https://docs.python.org/3/tutorial/ (완전 초보 대상 문서는 아니므로 입문 설명 후 참조)\n- NumPy: https://numpy.org/doc/stable/user/absolute_beginners.html\n- Scientific Python: https://lectures.scientific-python.org/\n- PyTorch: https://docs.pytorch.org/tutorials/beginner/basics/intro.html\n- Stanford CS229: https://cs229.stanford.edu/\n- Stanford CS223A: https://cs.stanford.edu/groups/manips/teaching/cs223a/\n- MIT Underactuated: https://underactuated.csail.mit.edu/\n- Gymnasium: https://gymnasium.farama.org/introduction/basic_usage/\n- MuJoCo: https://mujoco.readthedocs.io/en/stable/overview.html\n- Spinning Up: https://spinningup.openai.com/en/latest/ (설치 안내는 오래되었을 수 있어 이론 중심 활용)\n- Stable-Baselines3: https://stable-baselines3.readthedocs.io/en/stable/modules/ppo.html\n\n앱의 강의 구성과 과제는 자체 설계이며 원 강의의 공식 커리큘럼이나 수료 인증이 아니다.\n';
+await fs.writeFile(new URL('../public/course-outline.md',import.meta.url),md);
+console.log(`Exported ${modules.length} modules and ${modules.reduce((n,m)=>n+m.lessons.length,0)} lecture outlines`);
