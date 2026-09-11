@@ -1,4 +1,5 @@
 import {paperLabPrompt,paperLabSchema,validatePaperLab,type PaperSource} from '../lib/paper-lab';
+import {cleanPaperHtml,selectPaperSections} from '../lib/paper-source';
 
 type Runtime={GEMINI_API_KEY?:string};
 export const PAPER_MODEL='gemini-3.8-flash';
@@ -11,15 +12,16 @@ async function limitedText(response:Response,max:number){
 }
 export function extractPaperText(html:string){
  const article=html.match(/<article\b[^>]*>([\s\S]*?)<\/article>/i)?.[1]??'';
- return article.replace(/<(script|style|nav)\b[^>]*>[\s\S]*?<\/\1>/gi,' ').replace(/<[^>]*>/g,' ').replace(/&(?:nbsp|amp|lt|gt|quot|#39);/g,v=>({'&nbsp;':' ','&amp;':'&','&lt;':'<','&gt;':'>','&quot;':'"','&#39;':"'"}[v]??v)).replace(/\s+/g,' ').trim();
+ return cleanPaperHtml(article);
 }
 export async function collectPaper(id:string,fetcher:typeof fetch=fetch):Promise<PaperSource>{
  if(!/^\d{4}\.\d{4,5}(v\d+)?$/.test(id))throw Error('올바른 arXiv 논문 ID가 필요합니다.');
  const metadata=JSON.parse(await limitedText(await fetcher(`https://huggingface.co/api/papers/${id}`,{signal:AbortSignal.timeout(20000),redirect:'error'}),200000));
  if(typeof metadata.title!=='string'||typeof metadata.summary!=='string')throw Error('논문 제목과 초록을 확인하지 못했습니다.');
  let text=metadata.summary,coverage:PaperSource['coverage']='abstract',url=`https://huggingface.co/papers/${id}`;
- try{const full=extractPaperText(await limitedText(await fetcher(`https://arxiv.org/html/${id}`,{signal:AbortSignal.timeout(20000),redirect:'follow'}),3000000));if(full.length>text.length+1000){text=full.slice(0,60000);coverage=full.length>60000?'excerpt':'full-text';url=`https://arxiv.org/html/${id}`;}}catch{/* A missing HTML version does not imply that the abstract is full text. */}
- return {id,title:metadata.title.slice(0,500),url,text,coverage,retrievedAt:new Date().toISOString()};
+ let sections:PaperSource['sections']=[{title:'Abstract · 논문 메타데이터',role:'abstract',readCharacters:text.length,totalCharacters:text.length,truncated:false}],missingSections=['conclusion','theory'];
+ try{const selected=selectPaperSections(await limitedText(await fetcher(`https://arxiv.org/html/${id}`,{signal:AbortSignal.timeout(20000),redirect:'follow'}),3000000),text);if(selected){text=selected.text;coverage=selected.coverage;sections=selected.sections;missingSections=selected.missingSections;url=`https://arxiv.org/html/${id}`;}}catch{/* A missing HTML version does not imply that the abstract is full text. */}
+ return {id,title:metadata.title.slice(0,500),url,text,coverage,sections,missingSections,retrievedAt:new Date().toISOString()};
 }
 export async function generatePaperLab(source:PaperSource,env:Runtime,fetcher:typeof fetch=fetch){
  if(!env.GEMINI_API_KEY)throw Error('생성 모델이 아직 연결되지 않았습니다.');
