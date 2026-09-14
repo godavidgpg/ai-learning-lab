@@ -1,5 +1,5 @@
 import type {SectionAudit} from './paper-source';
-export type PaperSource={id:string;title:string;url:string;text:string;coverage:'abstract'|'excerpt'|'full-text';retrievedAt:string;sections?:SectionAudit[];missingSections?:string[]};
+export type PaperSource={id:string;title:string;url:string;text:string;coverage:'abstract'|'excerpt'|'full-text';retrievedAt:string;sections?:SectionAudit[];missingSections?:string[];abstract?:string;authors?:string[];publishedAt?:string};
 export type PaperLab={version:1;paperId:string;title:string;question:string;explanation:string;claims:{statement:string;evidence:string}[];steps:{title:string;explanation:string}[];prerequisites:{title:string;explanation:string;module:string}[];experiment:{kind:'concept-demo'|'reproduction-plan';question:string;hypothesis:string;code:string;change:string;metric:string;expected:string;limitations:string[]};reproduction:{requirements:string[];procedure:string[];checks:string[];unknowns:string[]}};
 const string={type:'string'};
 const strings={type:'array',items:string};

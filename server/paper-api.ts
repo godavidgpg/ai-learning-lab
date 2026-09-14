@@ -4,6 +4,19 @@ import {cleanPaperHtml,selectPaperSections} from '../lib/paper-source';
 type Runtime={GEMINI_API_KEY?:string};
 export const PAPER_MODEL='gemini-3.8-flash';
 const json=(data:unknown,status=200)=>Response.json(data,{status,headers:{'Cache-Control':'no-store'}});
+export async function fetchPaperResource(address:string,fetcher:typeof fetch=fetch){
+ const initial=new URL(address),signal=AbortSignal.timeout(20000);let target=initial;
+ for(let hop=0;hop<4;hop++){
+  const response=await fetcher(target.href,{signal,redirect:'manual'});
+  if(response.status<300||response.status>=400)return response;
+  const location=response.headers.get('location');await response.body?.cancel();
+  if(!location||![301,302,303,307,308].includes(response.status))throw Error('논문 출처가 올바른 이동 주소를 제공하지 않았습니다. 잠시 후 다시 시도해 주세요.');
+  const next=new URL(location,target);
+  if(next.protocol!=='https:'||next.origin!==initial.origin||next.username||next.password)throw Error('논문 출처가 다른 사이트로 이동하려 하여 요청을 멈췄습니다. 원문 링크를 확인해 주세요.');
+  target=next;
+ }
+ throw Error('논문 출처의 주소 이동이 반복됩니다. 잠시 후 다시 시도해 주세요.');
+}
 async function limitedText(response:Response,max:number){
  if(!response.ok)throw Error(`자료 응답 오류 (${response.status})`);
  const reader=response.body?.getReader();if(!reader)throw Error('응답 본문이 없습니다.');
@@ -16,12 +29,15 @@ export function extractPaperText(html:string){
 }
 export async function collectPaper(id:string,fetcher:typeof fetch=fetch):Promise<PaperSource>{
  if(!/^\d{4}\.\d{4,5}(v\d+)?$/.test(id))throw Error('올바른 arXiv 논문 ID가 필요합니다.');
- const metadata=JSON.parse(await limitedText(await fetcher(`https://huggingface.co/api/papers/${id}`,{signal:AbortSignal.timeout(20000),redirect:'error'}),200000));
+ const metadata=JSON.parse(await limitedText(await fetchPaperResource(`https://huggingface.co/api/papers/${id}`,fetcher),200000));
  if(typeof metadata.title!=='string'||typeof metadata.summary!=='string')throw Error('논문 제목과 초록을 확인하지 못했습니다.');
- let text=metadata.summary,coverage:PaperSource['coverage']='abstract',url=`https://huggingface.co/papers/${id}`;
+ const abstract=cleanPaperHtml(metadata.summary).slice(0,20000);
+ let text=abstract,coverage:PaperSource['coverage']='abstract',url=`https://huggingface.co/papers/${id}`;
  let sections:PaperSource['sections']=[{title:'Abstract · 논문 메타데이터',role:'abstract',readCharacters:text.length,totalCharacters:text.length,truncated:false}],missingSections=['conclusion','theory'];
- try{const selected=selectPaperSections(await limitedText(await fetcher(`https://arxiv.org/html/${id}`,{signal:AbortSignal.timeout(20000),redirect:'follow'}),3000000),text);if(selected){text=selected.text;coverage=selected.coverage;sections=selected.sections;missingSections=selected.missingSections;url=`https://arxiv.org/html/${id}`;}}catch{/* A missing HTML version does not imply that the abstract is full text. */}
- return {id,title:metadata.title.slice(0,500),url,text,coverage,sections,missingSections,retrievedAt:new Date().toISOString()};
+ try{const selected=selectPaperSections(await limitedText(await fetchPaperResource(`https://arxiv.org/html/${id}`,fetcher),3000000),text);if(selected){text=selected.text;coverage=selected.coverage;sections=selected.sections;missingSections=selected.missingSections;url=`https://arxiv.org/html/${id}`;}}catch{/* A missing HTML version does not imply that the abstract is full text. */}
+ const authors=Array.isArray(metadata.authors)?metadata.authors.filter((a:unknown)=>a&&typeof (a as {name?:unknown}).name==='string').slice(0,40).map((a:{name:string})=>cleanPaperHtml(a.name).slice(0,150)):[];
+ const publishedAt=typeof metadata.publishedAt==='string'&&Number.isFinite(Date.parse(metadata.publishedAt))?metadata.publishedAt:undefined;
+ return {id,title:cleanPaperHtml(metadata.title).slice(0,500),url,text,abstract,authors,publishedAt,coverage,sections,missingSections,retrievedAt:new Date().toISOString()};
 }
 export async function generatePaperLab(source:PaperSource,env:Runtime,fetcher:typeof fetch=fetch){
  if(!env.GEMINI_API_KEY)throw Error('생성 모델이 아직 연결되지 않았습니다.');
@@ -54,5 +70,5 @@ export async function handlePaperApi(request:Request,env:Runtime,fetcher:typeof 
   const source=await collectPaper(String(body.id??''),fetcher);
   const lab=await generatePaperLab(source,runtime,fetcher);
   return json({source,lab,generatedAt:new Date().toISOString(),model:PAPER_MODEL,validation:'source-evidence-checked',execution:'not-run'});
- }catch(error){return json({error:error instanceof Error?error.message:'자료 처리에 실패했습니다.'},422);}
+ }catch(error){const message=error instanceof Error?error.message:'자료 처리에 실패했습니다.';return json({error:/fetch failed|network error/i.test(message)?'논문 출처 또는 생성 모델에 연결하지 못했습니다. 잠시 후 다시 시도해 주세요.':message},422);}
 }
