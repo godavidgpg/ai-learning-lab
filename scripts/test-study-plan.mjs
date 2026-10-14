@@ -1,0 +1,22 @@
+import fs from 'node:fs/promises';
+import assert from 'node:assert/strict';
+import ts from 'typescript';
+const raw=await fs.readFile('lib/study-plan.json','utf8');
+const source=(await fs.readFile('lib/study-plan.ts','utf8')).replace("import raw from './study-plan.json';",`const raw=${raw};`);
+const compile=code=>ts.transpileModule(code,{compilerOptions:{module:ts.ModuleKind.ESNext,target:ts.ScriptTarget.ES2022}}).outputText;
+const load=code=>import(`data:text/javascript;base64,${Buffer.from(compile(code)).toString('base64')}`);
+const m=await load(source);const {codeLessons}=await load(await fs.readFile('lib/code-lessons.ts','utf8'));
+assert.deepEqual(m.terms.map(t=>t.name),['2025 Fall','2026 Spring','2026 Summer','2026 Fall']);assert.equal(m.units.length,45);assert.equal(new Set(m.units.map(u=>u.id)).size,45);
+assert.equal(m.units.filter(u=>u.source).length,43);
+for(const u of m.units){assert.ok(codeLessons.some(l=>l.id===u.lesson),u.id);assert.ok(u.basics.length);for(const b of u.basics)assert.ok(m.basics.some(v=>v.id===b));if(u.source?.url){const url=new URL(u.source.url);assert.ok(!['docs.google.com','drive.google.com'].includes(url.hostname),'Student slides must be excluded');}assert.equal(m.studyRoute(`#study=${u.term}&unit=${u.id}`).unit.id,u.id);}
+for(const b of m.basics)assert.ok(codeLessons.some(l=>l.id===b.lesson));
+assert.deepEqual(m.prerequisiteIds('B03~B06,B09, P1~P3'),['B03','B04','B05','B06','B09']);
+assert.equal(m.studyRoute('#study=invalid&unit=bad').unit.id,'s50');
+assert.equal(m.studyRoute('#study=2025-fall&unit=s51&basic=B04').basic.id,'B04');
+let notes=m.emptyNotes();notes=m.editNote(notes,'s50',{done:true});assert.equal(notes.units.s50.done,false);
+notes=m.editNote(notes,'s50',{reading:'출처 그림 1',experiment:'CPU 실험: 오차 0.2',reflection:'조건을 바꾸어 재검증',checked:true});notes=m.editNote(notes,'s50',{done:true});assert.equal(notes.units.s50.done,true);
+notes=m.editNote(notes,'s51',{reading:'별도 단원'});assert.equal(notes.units.s50.done,true);assert.deepEqual(m.parseNotes(JSON.stringify(notes)),notes);
+notes=m.editNote(notes,'s50',{experiment:'수정한 결과'});assert.equal(notes.units.s50.done,false);assert.ok(m.exportNotes(notes).includes('수정한 결과'));
+assert.throws(()=>m.parseNotes('{broken'));assert.throws(()=>m.parseNotes('{"version":2,"units":{}}'));
+assert.ok((await fs.stat('public/curriculum/AI-study-curriculum.xlsx')).size>0);
+console.log('PASS: 45 units, 4 terms, primary references, routes, prerequisites, note isolation, completion and corrupt storage handling.');

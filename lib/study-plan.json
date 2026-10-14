@@ -1,0 +1,1138 @@
+{
+  "학습 안내": [
+    [
+      "시작 전 또는 첫 단원 병행",
+      "Python 처음 시작: 기초 보충 B01~B04. 코드 결과를 먼저 보고 모르는 표현부터 내려간다.",
+      "변수·반복문·함수를 바꿔 그래프가 달라지는 작은 노트북. 오류 하나를 직접 수정한다.",
+      "파일 실행, 함수 호출, 리스트 순회, 그래프 작성. 복사한 코드의 입력과 출력을 설명한다."
+    ],
+    [
+      "2025 Fall",
+      "기초 모델 9단원. 인식·생성·언어 모델을 사용하며 입력, 표현, 손실, 출력을 연결한다.",
+      "내 이미지 30장으로 검색·객체 인식 실험. 서로 다른 배경에서 실패 사례를 기록한다.",
+      "데이터 분리, 지표 선택, 모델 변경 전후 비교. CLIP과 생성모델의 역할을 구분한다."
+    ],
+    [
+      "2026 Spring",
+      "LLM 9단원과 연구용 하네스 1단원. 근거 검색, 도구 사용, 자동 평가를 묶는다.",
+      "공개 로봇 문서에 답하는 RAG 도우미. 고정 질문 30개, 근거 누락·오답·지연시간 기록.",
+      "검색과 생성 오류를 분리하고, 도구 실패·재시도·종료 조건을 재현한다."
+    ],
+    [
+      "2026 Summer",
+      "딥러닝 10단원과 이동 연구 진입 과제. 기존 모델을 직접 학습시키며 원리를 재구성한다.",
+      "작은 분류 모델 학습 루프와 제어 실험. 학습률·정규화·데이터 변형 중 하나만 바꿔 비교한다.",
+      "학습/검증 분리, 역전파 설명, 과적합 진단, 설정·시드·체크포인트 저장."
+    ],
+    [
+      "2026 Fall",
+      "Physical AI 11단원 + 원본 부록 4단원. 이동 연구는 RL·제어·sim-to-real을 먼저 보충한다.",
+      "CartPole/Pendulum에서 관측 잡음·지연에 대한 제어 성능 연구. 이후 사족보행 정책 평가로 확장.",
+      "기준 방법, 통제된 실험, 여러 시드 평가, 실패 분석, 재현 명령과 보고서를 제공한다."
+    ],
+    [
+      "학기명과 학습 기간",
+      "2025 Fall → 2026 Spring → 2026 Summer → 2026 Fall은 원본 자료의 순서다. 과거 날짜에 맞춰 수강하라는 뜻은 아니다.",
+      "처음 시작하면 본 단원당 1~2주, 주 8~12시간을 출발점으로 삼는다. 기초 보충·프로젝트는 별도 여유를 둔다.",
+      "39개 본 단원을 고정된 1년 안에 모두 연구 수준으로 끝낸다고 보장하지 않는다. 과제로 다음 단계를 결정한다."
+    ],
+    [
+      "노트북 환경",
+      "기본 과제는 CPU의 작은 데이터·작은 모델·간단한 시뮬레이터로 축소한다. 무료 클라우드 GPU는 선택이며 가용량은 보장되지 않는다.",
+      "대형 VLM·VLA·사족·휴머노이드는 공개 결과 분석 또는 호환되는 사전학습 정책 평가. 처음부터 전체 학습하지 않는다.",
+      "축소 실험은 원 논문의 전체 재현과 구별한다. 논문 성능 수치와 내 측정 수치를 섞지 않는다."
+    ],
+    [
+      "매 단원 학습 방식",
+      "결과 관찰 → 질문 작성 → 모르는 개념 보충 → 자료 읽기 → 코드 수정 → 통제 실험 → 설명.",
+      "본인 말로 쓴 1쪽 메모, 실행 가능한 코드, 결과 표·그래프, 실패 조건. 교수 지도 시트의 질문으로 검토한다.",
+      "AI 도움을 받더라도 코드 한 부분은 스스로 바꾸고 결과를 예측한다. 자동 채점이나 실제 교수의 평가를 뜻하지 않는다."
+    ],
+    [
+      "논문 읽는 범위",
+      "1차: Abstract·Introduction·Conclusion·핵심 그림. 2차: Method의 핵심 식·알고리즘. 3차: Experiments·Ablation·Limitations·재현에 필요한 부록.",
+      "문제 / 가정 / 기존 방법 / 바뀐 요소 / 증거 / 한계의 6칸 표. 성능 주장의 실험 조건까지 적는다.",
+      "초록·결론만 읽고 효과를 확정하지 않는다. 용어가 막히면 기초 보충 ID로 내려가 다시 돌아온다."
+    ],
+    [
+      "자료 해석",
+      "원본은 스터디 일정이다. 모든 링크의 접근권한이나 실습 작동을 보장하지 않는다. 발표자·참여자 정보는 옮기지 않았다.",
+      "자료 목록에는 원본 링크와 셀 위치를 보존했다. 이번 작업은 커리큘럼 설계이며 각 논문의 재현 실행 결과는 아니다.",
+      "원본의 CS294 소속은 링크 기준 Berkeley로 교정. 기초가 오래됐다는 이유만으로 통계·제어·평가를 생략하지 않는다."
+    ]
+  ],
+  "2025 Fall": [
+    [
+      "1. 신경망이 학습한다는 뜻",
+      "B01~B05",
+      "MIT DL primer: 신경망, 손실, SGD. 입력→예측→오차→갱신 그림을 그린다.",
+      "CPU: y=ax+b 데이터를 만들고 기울기와 학습률을 바꾼다. NumPy 회귀 후 작은 PyTorch MLP와 비교.",
+      "기울기 방향과 손실 감소를 설명하고, 학습률 과대로 발산하는 예를 남긴다.",
+      "schedule!C50:F50\n자료 목록 S50"
+    ],
+    [
+      "2. Transformer와 다음 토큰 예측",
+      "B03~B06",
+      "Attention Is All You Need: attention 식, multi-head, 위치 정보. Annotated Transformer는 해당 코드만 대조.",
+      "CPU: 4개 토큰의 Q·K·V와 softmax를 계산하고 causal mask 전후를 그림으로 본다.",
+      "각 텐서의 shape를 적고, 미래 토큰을 가리면 왜 정보 누출이 줄어드는지 설명.",
+      "schedule!C51:F51\n자료 목록 S51"
+    ],
+    [
+      "3. 이미지를 패치와 특징으로 읽기",
+      "B04~B06",
+      "ViT: 패치 임베딩과 분류 토큰. DINOv3는 학습 목적과 특징 사용 예를 비교한다.",
+      "CPU: 이미지 패치 분할·배열 시각화. 작은 CNN 분류를 수행하고 공개 특징 예시와 비교.",
+      "패치 크기와 토큰 수 관계를 계산. 사전학습 모델 사용과 직접 학습을 구분.",
+      "schedule!C52:F52\n자료 목록 S52"
+    ],
+    [
+      "4. CLIP과 BERT의 표현 학습",
+      "B04~B06",
+      "CLIP: 대조 학습과 이미지-텍스트 유사도. BERT는 masked prediction의 역할을 읽는다.",
+      "작은 이미지 집합의 사전계산 임베딩으로 텍스트 검색. 직접 추론은 장비가 허용할 때 추가.",
+      "Recall@k와 오검색 예를 기록. 검색어 표현 하나만 바꾸어 비교한다.",
+      "schedule!C53:F53\n자료 목록 S53"
+    ],
+    [
+      "5. 객체를 찾고 영역을 분리하기",
+      "B04,B06,B09",
+      "GroundingDINO/SAM: 텍스트 조건의 검출과 프롬프트 기반 분할을 구분.",
+      "공개 데모 또는 저장 결과에서 box·mask를 시각화. 손으로 표시한 10장과 IoU 비교.",
+      "검출·분할 지표와 배경 변화 실패를 설명. 데모 결과를 직접 학습 성능으로 쓰지 않는다.",
+      "schedule!C54:F54\n자료 목록 S54"
+    ],
+    [
+      "6. 이미지 생성의 확산과 흐름",
+      "B04,B05,B07",
+      "SD3: rectified flow와 Transformer 구조의 큰 그림. 식 유도는 Summer 생성모델에서 재방문.",
+      "CPU: 2차원 점에 잡음을 추가·제거하는 축소 실험. 단계 수를 바꿔 궤적 비교.",
+      "잡음 예측과 데이터 복원을 연결. 이 실험이 SD3 재현이 아님을 명시.",
+      "schedule!C55:F55\n자료 목록 S55"
+    ],
+    [
+      "7. 동영상 생성과 동역학 예측",
+      "B04,B07",
+      "원본 Sora·Veo 자료의 시간 일관성 사례. 다음 프레임 생성과 행동 조건 예측을 구분.",
+      "CPU: 공의 위치 시퀀스를 만들고 등속 예측과 작은 회귀 모델의 다중 스텝 오차 비교.",
+      "그럴듯한 영상과 정확한 물리 예측이 다른 이유를 실패 예로 설명.",
+      "schedule!C56:F56\n자료 목록 S56"
+    ],
+    [
+      "8. LLM의 크기와 학습 데이터",
+      "B05~B07",
+      "GPT-3: in-context learning, 모델·데이터·연산량과 평가 조건.",
+      "CPU: 작은 문자 언어모델의 크기 또는 데이터량 한 가지를 바꾸어 loss·시간 비교.",
+      "작은 실험으로 대규모 scaling law를 입증했다고 주장하지 않는다.",
+      "schedule!C57:F57\n자료 목록 S57"
+    ],
+    [
+      "9. 멀티모달 언어모델",
+      "B04,B06,B09",
+      "Cambrian-1: 시각 인코더와 언어모델 연결. Transfusion은 인식·생성 결합 방식을 비교.",
+      "공개 예시 또는 사용 가능한 모델로 이미지 질문 20개를 분류. 위치·개수·텍스트 오류를 따로 기록.",
+      "성공 사례만 고르지 않고 질문 유형별 오답과 근거를 정리한다.",
+      "schedule!C58:F58\n자료 목록 S58"
+    ]
+  ],
+  "2026 Spring": [
+    [
+      "1. Decoder-only LLM 복습",
+      "B04~B06",
+      "CS224n의 Transformer·언어모델 강의와 Attention Is All You Need 원문. causal attention과 학습/생성 차이.",
+      "CPU: 작은 모델에서 greedy와 sampling 출력을 비교하고 seed·temperature 기록.",
+      "temperature 변경과 모델 재학습을 구분. 같은 입력의 결과 변동 설명.",
+      "schedule!C38:F38\n자료 목록 S38"
+    ],
+    [
+      "2. 추론 과정과 self-consistency",
+      "B07,B09",
+      "CoT: 예시 구성과 평가. 답 후보 여러 개를 모아 고르는 방법의 가정.",
+      "고정 산술 문제에서 단일 응답과 다중 응답 투표를 비교. API 없으면 공개 응답 집합으로 평가.",
+      "정확도뿐 아니라 호출 수·시간을 비교. 장문의 설명이 정답의 증거가 아님을 지적.",
+      "schedule!C39:F39\n자료 목록 S39"
+    ],
+    [
+      "3. 지시 학습과 데이터 품질",
+      "B06,B09",
+      "FLAN·LIMA: 데이터 구성, 지시 형식, 평가 분리.",
+      "CPU: instruction/input/output 100개를 구성하고 중복·누출 검사. 작은 모델의 미니 학습은 선택.",
+      "SFT가 바꾸는 가중치와 프롬프트가 바꾸는 입력을 구분. 학습·평가 중복 0건 확인.",
+      "schedule!C40:F40\n자료 목록 S40"
+    ],
+    [
+      "4. 선호 학습과 RLHF",
+      "B06,B07,B10",
+      "원본 선호 기반 RL 논문과 InstructGPT의 SFT→보상모델→정책 갱신 흐름 비교.",
+      "CPU: 응답 쌍의 선호 데이터로 작은 점수 함수를 학습. 지름길 특징을 넣어 보상 악용 관찰.",
+      "높은 보상 점수가 실제 품질과 다를 수 있음을 반례로 설명.",
+      "schedule!C41:F41\n자료 목록 S41"
+    ],
+    [
+      "5. 평가 기준과 AI 피드백",
+      "B07,B09",
+      "HH·Constitutional AI: 평가 원칙, 비교 데이터, 평가자 편향.",
+      "답변 20개를 근거·정확성·불확실성 기준으로 평가. 사람 또는 별도 기준 평가와 불일치 분석.",
+      "평가 기준을 사전에 고정하고 평가 모델의 답변 선호 편향을 기록.",
+      "schedule!C42:F42\n자료 목록 S42"
+    ],
+    [
+      "6. 추론에 쓰는 연산량",
+      "B07,B09",
+      "test-time scaling: verifier와 예산 배분. PRM·DeepSeek-R1은 학습과 추론 절차를 구분.",
+      "후보 수 1/2/4의 정답률·검증 비용을 비교. 제한된 예산에서 언제 종료할지 구현.",
+      "생성 후보가 많아도 검증기가 틀리면 실패하는 사례를 제시.",
+      "schedule!C43:F43\n자료 목록 S43"
+    ],
+    [
+      "7. 긴 문맥과 정보 위치",
+      "B04,B06,B09",
+      "Lost in the Middle 원문: 문서 내 위치별 평가. StreamingLLM 원문의 attention sink 개념.",
+      "동일 근거를 문서 앞·중간·뒤로 이동해 질문. 입력 길이·근거 위치 외 조건을 고정.",
+      "정확도 변화를 위치별 표로 만들고 컨텍스트 길이와 활용 능력을 구분.",
+      "schedule!C44:F44\n자료 목록 S44"
+    ],
+    [
+      "8. 근거를 찾는 RAG",
+      "B03,B04,B09",
+      "RAG: 검색기·생성기의 역할. 원본 long-context 비교 자료의 평가 설계.",
+      "CPU: 로봇 공개 문서 10개로 TF-IDF 검색. 고정 질문 30개의 Recall@k와 답변 근거 평가.",
+      "검색 실패와 생성 실패를 따로 센다. 모델 없이 검색만으로도 기준 방법을 만든다.",
+      "schedule!C45:F45\n자료 목록 S45"
+    ],
+    [
+      "9. 도구를 사용하는 에이전트",
+      "B02,B03,B08,B09",
+      "ReAct·Toolformer: 관찰→행동→피드백. 원본 데모는 선택이며 설치를 선수조건으로 두지 않는다.",
+      "CPU: 계산기·문서 검색만 가능한 에이전트 모의 실행. 도구 오류·시간 초과·잘못된 인수 주입.",
+      "최대 호출 수, 종료 조건, 실행 기록, 외부 쓰기 전 확인 절차를 검증.",
+      "schedule!C46:F46\n자료 목록 S46"
+    ],
+    [
+      "10. 추가: 연구용 하네스와 개선 루프",
+      "B08,B09",
+      "앞 단원 코드에 실행 환경·도구 계약·평가·로그·재시도 규칙을 묶는다. 용어보다 작동 규칙을 명시.",
+      "고정 30개 사례로 변경 전후 자동 평가. 프롬프트 또는 검색 설정 하나만 수정한 뒤 회귀 비교.",
+      "개선용 사례와 최종 평가를 분리. 성능이 떨어지면 이전 설정으로 돌아갈 수 있게 저장.",
+      "추가 설계"
+    ]
+  ],
+  "2026 Summer": [
+    [
+      "1. 학습 루프와 역전파",
+      "B04~B06",
+      "원본 MIT Lec 2: 계산 그래프·chain rule·autograd.",
+      "CPU: 2층 MLP를 NumPy와 PyTorch로 각각 구현. 유한차분과 미분값 비교.",
+      "zero_grad/backward/step을 설명하고 작은 배치를 의도적으로 과적합시킨다.",
+      "schedule!C24:F24\n자료 목록 S24"
+    ],
+    [
+      "2. CNN과 격자 구조",
+      "B04,B06",
+      "MIT Lec 4: convolution, 지역성, 파라미터 공유, neural field.",
+      "CPU: 작은 이미지에 필터를 직접 적용. CNN의 stride·padding 중 하나 변경.",
+      "출력 shape와 수용 영역을 계산. 입력 해상도 변화의 영향을 기록.",
+      "schedule!C25:F25\n자료 목록 S25"
+    ],
+    [
+      "3. RNN과 Transformer",
+      "B04~B06",
+      "MIT Lec 5·6: 시퀀스 상태, attention, 병렬화.",
+      "CPU: 작은 시퀀스 예측에서 RNN과 작은 Transformer의 오차·시간 비교.",
+      "학습 예산·데이터를 맞추고 장기 의존성 실패 조건을 구분.",
+      "schedule!C26:F26\n자료 목록 S26"
+    ],
+    [
+      "4. 가려진 입력 복원으로 학습하기",
+      "B06,B07",
+      "MIT Lec 8: reconstruction, MAE, BERT의 masking.",
+      "CPU: 작은 이미지 autoencoder에 mask 비율을 바꾸어 복원 오차 평가.",
+      "복원 품질과 downstream 분류 성능이 같은 지표가 아님을 설명.",
+      "schedule!C27:F27\n자료 목록 S27"
+    ],
+    [
+      "5. 유사도로 표현 학습하기",
+      "B04,B06,B07",
+      "MIT Lec 9·10: contrastive loss, positive/negative, 데이터 증강.",
+      "CPU: 2차원 또는 작은 이미지 데이터로 대조 손실 계산. 증강 한 종류를 제거.",
+      "positive pair의 의미와 붕괴 가능성을 설명하고 임베딩 분포를 시각화.",
+      "schedule!C28:F28\n자료 목록 S28"
+    ],
+    [
+      "6. VAE와 GAN",
+      "B05~B07",
+      "MIT Lec 13·14: latent variable, ELBO의 두 항, adversarial objective.",
+      "CPU: 작은 VAE 학습. KL 가중치에 따른 복원·잠재공간 비교. GAN은 축소 실험 선택.",
+      "샘플 품질과 확률모델 목적을 구분. 불안정한 학습 곡선을 숨기지 않는다.",
+      "schedule!C29:F29\n자료 목록 S29"
+    ],
+    [
+      "7. Diffusion과 Flow Matching",
+      "B05~B07",
+      "MIT Lec 16: 노이즈 과정·denoising·벡터장과 흐름.",
+      "CPU: 2차원 분포에서 noise predictor 또는 flow를 학습하고 적분 단계 수 변경.",
+      "훈련 목표와 샘플 생성 루프를 코드로 구분. 속도·오차를 함께 보고.",
+      "schedule!C30:F30\n자료 목록 S30"
+    ],
+    [
+      "8. 분포 변화와 일반화",
+      "B07,B09",
+      "MIT Lec 17: OOD, shortcut, 학습·평가 분포.",
+      "CPU: 이미지 배경 또는 센서 잡음 수준을 train/test에서 다르게 설정.",
+      "동일분포 점수와 이동한 분포 점수를 별도 제시. 테스트 조건으로 튜닝하지 않는다.",
+      "schedule!C31:F31\n자료 목록 S31"
+    ],
+    [
+      "9. 전이학습과 적은 데이터",
+      "B06,B09",
+      "MIT Lec 18: frozen backbone, fine-tuning, few-shot, meta-learning 구분.",
+      "작은 데이터에서 고정 특징+선형분류기와 일부 층 조정 비교. CPU에서는 특징 캐시 사용.",
+      "학습 가능한 파라미터 수·시간·성능과 데이터량을 표로 비교.",
+      "schedule!C32:F32\n자료 목록 S32"
+    ],
+    [
+      "10. 선택 심화: 표현력과 일반화 이론",
+      "B05,B07",
+      "MIT Lec 3·7: UAT의 조건, 표현 가능성과 학습 가능성, 일반화 bound의 가정.",
+      "작은 회귀 데이터에서 모델 폭·표본 수를 분리해 변경.",
+      "이론의 가정을 적고 유한 실험으로 정리를 증명했다고 주장하지 않는다.",
+      "schedule!C33:F33\n자료 목록 S33"
+    ],
+    [
+      "11. 추가: 이동 연구 진입 과제",
+      "B08~B11",
+      "MIT Underactuated의 pendulum·cart-pole·LQR. Fall의 P1~P3를 먼저 수행.",
+      "CPU: CartPole의 무작위·PD 또는 선형 제어·작은 학습 정책을 동일 조건으로 비교.",
+      "상태·행동·보상·종료를 설명하고 여러 seed 평가. 이 과제를 마친 뒤 RMA로 진입.",
+      "추가 설계"
+    ]
+  ],
+  "2026 Fall": [
+    [
+      "1. 로봇은 어떤 데이터로 배우나",
+      "B03,B09,B11",
+      "OXE·RoboCasa·Ego4D: 관측·행동·episode 구조와 수집 방법.",
+      "데이터 전체를 받지 않고 공개 예시 한 episode의 시간축·센서·행동 차원을 표로 정리.",
+      "사람 영상, 로봇 시연, 시뮬레이션 데이터의 차이와 사용 권한 확인.",
+      "schedule!C5:F5\n자료 목록 S5"
+    ],
+    [
+      "2. 모방학습과 행동 묶음",
+      "B06,B10,B11",
+      "ALOHA/ACT·Diffusion Policy: behavior cloning, action chunking, 다봉 행동 분포.",
+      "CPU: 2차원 목표 추종의 전문가 궤적을 만들고 BC 학습. 단일 행동과 짧은 chunk 비교.",
+      "지도학습 loss와 실제 rollout 성공률을 따로 보고 분포 이탈 분석.",
+      "schedule!C6:F6\n자료 목록 S6"
+    ],
+    [
+      "3. 중점: 이동과 환경 적응",
+      "B10~B12, P1~P3",
+      "RMA: privileged information·adaptation module. perceptive locomotion은 내외부 감각의 역할 비교.",
+      "먼저 CartPole 질량·마찰·관측 잡음을 변경. 가능하면 MuJoCo 사전학습 보행 정책을 추론만 평가.",
+      "관측 가능한 정보와 훈련 때만 쓸 정보를 분리. 작은 적응 실험을 RMA 전체 재현과 구별.",
+      "schedule!C7:F7\n자료 목록 S7"
+    ],
+    [
+      "4. 지도와 목표를 이용한 이동",
+      "B04,B09,B11",
+      "Active Neural SLAM·ViNT: 지도 생성, 경로 계획, goal-conditioned 정책.",
+      "CPU: 격자 지도에서 A* 기준과 노이즈 있는 관측을 비교. 공개 시각 탐색 궤적을 별도 분석.",
+      "성공률·충돌·경로 길이 보고. 지도 오류와 제어 오류를 나누어 설명.",
+      "schedule!C8:F8\n자료 목록 S8"
+    ],
+    [
+      "5. 중점: 휴머노이드 동작 추종",
+      "B10~B12",
+      "DeepMimic: 모션 참조·보상·추종. OmniRetarget·ASAP은 원본 링크에서 심화 방향 확인.",
+      "CPU: 짧은 관절 궤적의 retargeting·추종 오차 계산. 전체 휴머노이드 학습은 후속 GPU 과제.",
+      "위치·회전·시간 정렬 기준을 명시하고 시각적 유사성과 동역학 안정성 구분.",
+      "schedule!C9:F9\n자료 목록 S9"
+    ],
+    [
+      "6. 선택 탐색: 손과 촉각",
+      "B06,B11",
+      "Visual Dexterity·3D-ViTac: 접촉 상태와 시각-촉각 결합.",
+      "공개 센서 예시의 접촉 전후 신호 시각화. 센서 하나를 가린 데이터 분석.",
+      "촉각 정보가 유용한 실패 조건을 설명. 이동 주제라면 개요와 비교 메모로 마무리.",
+      "schedule!C10:F10\n자료 목록 S10"
+    ],
+    [
+      "7. 3차원 장면 표현",
+      "B04,B05,B12",
+      "NeRF·3DGS: ray 기반 렌더링과 Gaussian rasterization의 차이.",
+      "CPU: 카메라 ray·좌표 변환 계산. 공개 splat 장면을 뷰어로 관찰하는 과제는 선택.",
+      "장면 표현, 렌더링, 실제 물리 시뮬레이션이 다른 문제임을 설명.",
+      "schedule!C11:F11\n자료 목록 S11"
+    ],
+    [
+      "8. 영상에서 3차원 구조 추정",
+      "B04,B12",
+      "DUSt3R·VGGT: 여러 영상에서 기하 정보를 예측하는 구조와 한계.",
+      "CPU: 카메라 투영과 두 시점 삼각측량. 대형 모델은 공개 출력의 scale·정합 오류 분석.",
+      "좌표계·스케일·가림 오류를 구분하고 GT 없는 시각적 성공을 정량 성능으로 쓰지 않는다.",
+      "schedule!C12:F12\n자료 목록 S12"
+    ],
+    [
+      "9. 공간 관계와 행동 가능한 위치",
+      "B04,B09,B12",
+      "SpatialVLM·RoboPoint: 공간 질문·visual grounding·affordance.",
+      "물체 배치 이미지에 좌우·거리·집기 지점 정답을 작성하고 공개 모델 결과를 평가.",
+      "카메라 기준과 로봇 기준을 구분. 답변은 맞지만 실행 불가능한 사례 분석.",
+      "schedule!C13:F13\n자료 목록 S13"
+    ],
+    [
+      "10. 언어와 영상에서 행동으로",
+      "B06,B10,B11",
+      "SayCan→OpenVLA→π0: 계획·행동 토큰·flow 기반 행동 생성의 차이. 최신 데모명은 원본 표기만 보존.",
+      "CPU: 상태·언어 조건을 받아 2차원 목표 행동을 내는 축소 정책. 대형 VLA는 입출력 구조 분석.",
+      "언어 성공과 행동 성공을 분리. 행동 단위·빈도·제어기 연결을 설명.",
+      "schedule!C14:F14\n자료 목록 S14"
+    ],
+    [
+      "11. 세계 모델과 계획",
+      "B06,B07,B10",
+      "DreamerV3: latent dynamics·상상 rollout·정책 학습. DreamDojo는 추가 탐색 자료.",
+      "CPU: CartPole의 다음 상태 모델 학습. 짧은 rollout 후보를 평가하는 계획기와 기준 제어 비교.",
+      "예측 horizon별 누적 오차와 제어 성능을 함께 보고한다.",
+      "schedule!C15:F15\n자료 목록 S15"
+    ],
+    [
+      "12. P1 필수: 강화학습",
+      "B05~B07,B10",
+      "PPO·SAC: policy gradient·value function·on/off-policy. CS285의 대응 주제 강의.",
+      "CPU: CartPole에서 작은 PPO와 무작위 기준 비교. SAC는 연속행동 문제의 선택 확장.",
+      "return·advantage·평가 episode를 설명. train curve와 최종 test 성능 분리.",
+      "schedule!C16:F16\n자료 목록 S16"
+    ],
+    [
+      "13. P2 필수: 제어와 계획",
+      "B05,B11",
+      "MIT 제어 기초 후 PETS·TD-MPC2의 dynamics·MPC 구성. 순서는 PD→LQR→MPC.",
+      "CPU: Pendulum의 짧은 horizon 계획을 만들고 길이·모델 오차 한 가지를 변경.",
+      "주파수·상태·행동 제약·실행 시간을 명시. 모델 오차가 누적되는 사례 분석.",
+      "schedule!C18:F18\n자료 목록 S18"
+    ],
+    [
+      "14. P3 필수: sim-to-real 준비",
+      "B07,B09,B11",
+      "Domain randomization·system identification·actuator model.",
+      "CPU: 훈련 시 질량 또는 마찰 범위를 달리하고 고정된 미관측 조건에서 평가.",
+      "시뮬레이션 내 일반화만 검증했다고 명시. 실제 로봇 이전 성공이라고 주장하지 않는다.",
+      "schedule!C17:F17\n자료 목록 S17"
+    ],
+    [
+      "15. P4 선택: 3D 자료구조",
+      "B04,B12",
+      "PointNet·VoxelNet·MeshCNN: 점·격자·연결 구조별 불변성과 비용.",
+      "CPU: 작은 점군을 회전·이동하고 pooling 전후 특징을 비교.",
+      "순서 불변성과 회전 불변성을 구분. 이동 연구에서는 지형 인식 확장 때 수행.",
+      "schedule!C19:F19\n자료 목록 S19"
+    ]
+  ],
+  "기초 보충": [
+    [
+      "B01",
+      "코드를 처음 실행할 때",
+      "CS50P Functions/Variables·Conditionals·Loops. Python 공식 문서는 문법 확인용으로 병행.",
+      "숫자·문자열·bool·변수·print·if·for·리스트를 사용해 센서 값 20개를 처리.",
+      "함수 인수 하나를 바꾸기 전에 출력 변화를 예측하고 실제 결과와 비교.",
+      "https://cs50.harvard.edu/python/"
+    ],
+    [
+      "B02",
+      "함수와 자료구조가 막힐 때",
+      "Python 자습서 4~5장: 함수·인수·list/dict·comprehension.",
+      "관측값 dict를 받아 행동을 반환하는 policy 함수와 간단한 검사 함수 작성.",
+      "입력·반환값·변수 범위를 설명하고 경계 입력을 처리.",
+      "https://docs.python.org/ko/3/tutorial/"
+    ],
+    [
+      "B03",
+      "논문 코드를 실행·수정할 때",
+      "Python 6~9·12장: 모듈·파일·예외·클래스·환경. generator는 DataLoader 이해 시 추가.",
+      "CSV/JSON 저장, pathlib 경로, 예외 추적. 환경 클래스 reset/step 인터페이스 작성.",
+      "새 가상환경에서 의존성을 설치하고 설정 파일로 같은 실험 재실행.",
+      "https://docs.python.org/ko/3/tutorial/"
+    ],
+    [
+      "B04",
+      "행렬·텐서 shape가 막힐 때",
+      "NumPy beginner guide: indexing·broadcasting·reshape·matrix multiplication.",
+      "관측 [batch,time,feature] 배열의 축을 바꾸고 평균·표준편차·정규화 계산.",
+      "모든 중간 shape를 적고 잘못된 broadcast 오류를 수정.",
+      "https://numpy.org/doc/stable/user/absolute_beginners.html"
+    ],
+    [
+      "B05",
+      "학습 식과 미분이 막힐 때",
+      "CS229의 선형대수·확률 복습, CS231n optimization/backprop 노트.",
+      "내적·행렬곱·미분·chain rule을 작은 수치 예제로 계산. gradient checking 수행.",
+      "loss부터 파라미터까지 미분 경로를 직접 그린다.",
+      "https://cs231n.github.io/"
+    ],
+    [
+      "B06",
+      "PyTorch 학습 코드가 막힐 때",
+      "PyTorch 기본 익히기: Tensor·Dataset/DataLoader·Model·autograd·optimization·save/load.",
+      "작은 MLP를 학습·저장·복원. train/eval과 no_grad를 적절히 사용.",
+      "배치·device·dtype·gradient를 확인하고 같은 입력의 복원 결과 비교.",
+      "https://tutorials.pytorch.kr/beginner/basics/intro.html"
+    ],
+    [
+      "B07",
+      "확률·손실·통계가 막힐 때",
+      "CS229 확률 복습: 기대값·분산·조건부확률·최대우도. 이후 entropy·KL·신뢰구간.",
+      "두 seed 그룹의 평균·표준편차와 bootstrap 구간을 계산. 표본 수·독립 단위 명시.",
+      "겹치는 episode와 독립 학습 seed를 구분. 우연 변동을 개선으로 단정하지 않는다.",
+      "https://cs229.stanford.edu/"
+    ],
+    [
+      "B08",
+      "실험 코드가 커질 때",
+      "Python 모듈·logging·argparse·typing·dataclass, Git 기본 흐름. 필요할 때 iterator·context manager 추가.",
+      "train/evaluate 분리, 설정·seed·버전·체크포인트·결과 CSV 저장. 작은 단위 검사 작성.",
+      "한 명령으로 실험을 재실행하고 README만 보고 환경을 복원.",
+      "https://docs.python.org/ko/3/library/"
+    ],
+    [
+      "B09",
+      "점수는 나오지만 믿기 어려울 때",
+      "scikit-learn cross-validation·common pitfalls. 누출·불균형·시간 분리·ablations.",
+      "학습/검증/최종 평가를 분리하고 단순 기준 방법과 비교. 실패 사례를 미리 정한 기준으로 수집.",
+      "평가 결과를 본 뒤 설정을 튜닝했다면 새 최종 평가가 필요함을 설명.",
+      "https://scikit-learn.org/stable/modules/cross_validation.html"
+    ],
+    [
+      "B10",
+      "RL 논문이 막힐 때",
+      "David Silver MDP·value·policy gradient → Berkeley CS285 대응 단원.",
+      "작은 gridworld의 return·Bellman backup을 손으로 계산한 뒤 코드 구현.",
+      "보상·할인·탐험·on/off-policy와 episode 종료를 설명.",
+      "https://rail.eecs.berkeley.edu/deeprlcourse/"
+    ],
+    [
+      "B11",
+      "제어와 시뮬레이터가 막힐 때",
+      "MIT Underactuated pendulum·cart-pole·LQR. ODE·상태공간·PD·안정성 기초.",
+      "시간 간격·제어 이득·센서 지연을 바꿔 궤적을 비교. 질량·길이·단위를 기록.",
+      "상태와 관측을 구분하고 이산화·제어 주파수에 따른 실패 설명.",
+      "https://underactuated.mit.edu/"
+    ],
+    [
+      "B12",
+      "로봇 좌표계와 3D가 막힐 때",
+      "MIT Underactuated의 rigid-body mechanics와 로봇 운동학. 행렬·회전·quaternion·카메라 투영.",
+      "2D 좌표변환 → 3D 회전 → 간단한 로봇 팔 FK 순서로 검산.",
+      "world/body/camera 좌표계와 회전 표현을 명시. 각도·거리 단위 검사.",
+      "https://underactuated.mit.edu/"
+    ]
+  ],
+  "교수 지도": [
+    [
+      "1. 문제 관찰",
+      "누가 어떤 상황에서 실패하는가? 학습 모델이 꼭 필요한가?",
+      "영상·작동 예시 3개, 사용자·환경·실패 정의 1쪽. 무작위·규칙 기반 기준 방법 하나 선택.",
+      "적용 대상과 관측 가능한 성공 기준을 구체적으로 적는다."
+    ],
+    [
+      "2. 기초 진단",
+      "이 코드의 입력·출력·shape·loss를 설명할 수 있는가?",
+      "실행 예시를 먼저 수정. 막힌 표현을 B01~B12로 연결하고 작은 과제를 수행.",
+      "원래 코드로 돌아와 바꾼 부분과 결과를 설명한다."
+    ],
+    [
+      "3. 논문 비교",
+      "세 논문은 각각 무엇을 바꾸었고 어떤 조건에서 좋아졌나?",
+      "기초 논문 1개·직접 관련 논문 1개·후속 연구 1개. 공통 읽기 순서로 6칸 비교표.",
+      "문제·가정·방법·실험·한계를 분리하고 출처·코드 버전 기록."
+    ],
+    [
+      "4. 주제 제안",
+      "변수 하나를 바꾸면 어떤 지표가 어떤 조건에서 달라질까?",
+      "가설, 기준 방법, 데이터/환경, 조작 변수, 고정 조건, train/valid/test, 연산 예산을 1쪽으로 제안.",
+      "현재 장비에서 측정 가능하고, 결과가 나빠져도 답할 수 있는 질문인지 확인."
+    ],
+    [
+      "5. 기준 실험",
+      "논문과 같은 환경인가? 어떤 차이가 남았나?",
+      "환경·데이터 버전, 설정 파일, 실행 명령, 기준 성능, 실패 로그.",
+      "새 방법을 넣기 전에 기준 실험부터 재실행 가능하게 만든다."
+    ],
+    [
+      "6. 통제 비교",
+      "우연·예산·누출·다른 변경으로도 설명할 수 있는가?",
+      "가능하면 독립 학습 seed 3~5개와 고정 평가 episode. 변경 요소별 ablation, 평균·변동·시간 표.",
+      "실제 seed 수와 평가 조건을 명시. 유리한 seed만 고르지 않는다."
+    ],
+    [
+      "7. 실패와 한계",
+      "어떤 조건에서 개선이 사라지며 왜 그런가?",
+      "관측 잡음·지연·환경 변화 중 미리 정한 조건을 평가. 원인 가설과 반증 실험.",
+      "평가 조건을 사후에 바꿨다면 탐색 결과로 표시. 한계가 없는 결과처럼 쓰지 않는다."
+    ],
+    [
+      "8. 보고와 다음 연구",
+      "기존 연구에 비해 무엇을 새로 알게 되었나?",
+      "4~6쪽 보고서, 코드·README·환경 파일·결과 표, 10분 발표. 초록은 마지막에 작성.",
+      "학습용 재현 보고서와 신규 기여를 구별. 논문 투고 가능성은 선행연구·실험·전문가 검토 후 판단."
+    ],
+    [
+      "권장 주제 A: 균형",
+      "관측 지연을 준 CartPole에서 랜덤화 훈련이 고정 조건 훈련보다 견고한가?",
+      "PPO·Domain Randomization·RMA를 읽고 문제를 축소. 지연 0/1/2 step, 미관측 조건, 규칙 제어 기준.",
+      "성공 지속시간·실패율·연산 시간을 평가. 실제 사족보행으로 일반화했다고 주장하지 않는다."
+    ],
+    [
+      "후속 주제 B: 보행",
+      "사전학습 사족 정책은 마찰·센서 잡음 변화에 어디까지 견디는가?",
+      "A를 마친 뒤 호환되는 공개 checkpoint·시뮬레이터 확보. 속도 오차·넘어짐·행동 크기 평가.",
+      "호환성·라이선스·실행 장비 확인 후 진행. GPU 없으면 새 정책 학습보다 추론 평가 우선."
+    ],
+    [
+      "일반 AI 대안: 문서 도우미",
+      "로봇 문서에서 chunk 길이와 검색 방식이 근거 회수·정답률에 어떤 영향을 주나?",
+      "Spring RAG·ReAct를 기반으로 TF-IDF 기준과 후보 검색기를 비교. 공개 문서와 직접 만든 질문 사용.",
+      "정확도·근거 일치·시간·호출 비용을 따로 기록. 평가 질문 누출 방지."
+    ]
+  ],
+  "자료 목록": [
+    [
+      "S50",
+      "deep learning primer",
+      "MIT DL primer (full lecture)",
+      "https://www.youtube.com/watch?v=alfdI7S6wCY",
+      null,
+      "ai-study.xlsx / schedule!C50:F50"
+    ],
+    [
+      "S51",
+      "Transformer",
+      "Transformer",
+      "https://arxiv.org/abs/1706.03762",
+      "https://nlp.seas.harvard.edu/annotated-transformer/",
+      "ai-study.xlsx / schedule!C51:F51"
+    ],
+    [
+      "S52",
+      "visual perception",
+      "ViT, DINOv3",
+      "https://arxiv.org/abs/2010.11929",
+      null,
+      "ai-study.xlsx / schedule!C52:F52"
+    ],
+    [
+      "S53",
+      "multimodal perception",
+      "CLIP, BERT",
+      "https://arxiv.org/abs/2103.00020",
+      null,
+      "ai-study.xlsx / schedule!C53:F53"
+    ],
+    [
+      "S54",
+      "visual grounding",
+      "GroundingDINO, SAM",
+      "https://arxiv.org/abs/2303.05499",
+      null,
+      "ai-study.xlsx / schedule!C54:F54"
+    ],
+    [
+      "S55",
+      "image generation",
+      "SD3, Diffusion=Flow",
+      "https://arxiv.org/abs/2403.03206",
+      null,
+      "ai-study.xlsx / schedule!C55:F55"
+    ],
+    [
+      "S56",
+      "video generation",
+      "Sora, Veo3 abilities",
+      "https://openai.com/sora/",
+      null,
+      "ai-study.xlsx / schedule!C56:F56"
+    ],
+    [
+      "S57",
+      "LLM, scaling law",
+      "GPT-3, scaling law, emergent abilities",
+      "https://arxiv.org/abs/2005.14165",
+      null,
+      "ai-study.xlsx / schedule!C57:F57"
+    ],
+    [
+      "S58",
+      "multimodal LLM",
+      "Cambrian-1, Transfusion",
+      "https://arxiv.org/abs/2406.16860",
+      null,
+      "ai-study.xlsx / schedule!C58:F58"
+    ],
+    [
+      "S38",
+      "LLM review",
+      "CS224n Transformer・Language Models（발표자료 대체）",
+      "https://web.stanford.edu/class/cs224n/",
+      null,
+      "ai-study.xlsx / schedule!C38:F38"
+    ],
+    [
+      "S39",
+      "CoT",
+      "CoT, zero-shot CoT, self-consistency",
+      "https://arxiv.org/abs/2201.11903",
+      null,
+      "ai-study.xlsx / schedule!C39:F39"
+    ],
+    [
+      "S40",
+      "SFT",
+      "FLAN, FLAN-T5, LIMA",
+      "https://arxiv.org/abs/2109.01652",
+      null,
+      "ai-study.xlsx / schedule!C40:F40"
+    ],
+    [
+      "S41",
+      "RLHF",
+      "RLHF, InstructGPT",
+      "https://arxiv.org/abs/1706.03741",
+      null,
+      "ai-study.xlsx / schedule!C41:F41"
+    ],
+    [
+      "S42",
+      "RLAIF (rubric)",
+      "HH, Constitutional AI",
+      "https://arxiv.org/abs/2204.05862",
+      null,
+      "ai-study.xlsx / schedule!C42:F42"
+    ],
+    [
+      "S43",
+      "reasoning models",
+      "test-time scale, PRM, DeepSeek-R1",
+      "https://arxiv.org/abs/2408.03314",
+      null,
+      "ai-study.xlsx / schedule!C43:F43"
+    ],
+    [
+      "S44",
+      "long-context",
+      "lost in the middle, StreamingLLM",
+      "https://arxiv.org/abs/2307.03172",
+      null,
+      "ai-study.xlsx / schedule!C44:F44"
+    ],
+    [
+      "S45",
+      "RAG",
+      "RAG, long-context vs RAG",
+      "https://arxiv.org/abs/2005.11401",
+      null,
+      "ai-study.xlsx / schedule!C45:F45"
+    ],
+    [
+      "S46",
+      "agent",
+      "ReAct, Toolformer",
+      "https://arxiv.org/abs/2210.03629",
+      null,
+      "ai-study.xlsx / schedule!C46:F46"
+    ],
+    [
+      "S24",
+      "How to train a NN",
+      "Lec 2",
+      "https://www.dropbox.com/scl/fi/kv1ddh7ss8oxohtvzlsjh/2_backprop_2025.pdf?rlkey=wck8o09edebcay7mp6gohygj5&e=1&st=17v992ys&dl=0",
+      null,
+      "ai-study.xlsx / schedule!C24:F24"
+    ],
+    [
+      "S25",
+      "Architectures: Grid",
+      "Lec 4",
+      "https://www.dropbox.com/scl/fi/g9hozgna3ralnpibg30oz/4_grid_archs_2025.pdf?rlkey=d0wbf24wck84rayhbj1q0d01m&e=1&st=vnt61skl&dl=0",
+      null,
+      "ai-study.xlsx / schedule!C25:F25"
+    ],
+    [
+      "S26",
+      "Architectures: Sequence",
+      "Lec 5, Lec 6",
+      "https://www.dropbox.com/scl/fi/lu2osug2lswj8gqyyuxut/5_mem_seq_2025.pdf?rlkey=z0o79n6suzrhanv9wzqo89bbs&e=1&st=3tpzzlec&dl=0",
+      null,
+      "ai-study.xlsx / schedule!C26:F26"
+    ],
+    [
+      "S27",
+      "Representation Learning: Reconstruction-based",
+      "Lec 8 ",
+      "https://www.dropbox.com/scl/fi/8p20mfl0w66df5pjf3z9c/8_representation_rec_2025.pdf?rlkey=8okp1xd19bq9ox59kpx93a94o&e=1&st=9butpzi3&dl=0",
+      null,
+      "ai-study.xlsx / schedule!C27:F27"
+    ],
+    [
+      "S28",
+      "Representation Learning: Similarity-based",
+      "Lec 9, Lec 10",
+      "https://www.dropbox.com/scl/fi/grbb1avecuwal4wndihrd/9_similarity_2025.pdf?rlkey=77916kh9nlw3b8n2m27p5otb7&e=1&st=qbd43cd5&dl=0",
+      null,
+      "ai-study.xlsx / schedule!C28:F28"
+    ],
+    [
+      "S29",
+      "Generative Models: VAE and GAN",
+      "Lec 13, Lec 14",
+      "https://www.dropbox.com/scl/fi/7jswvwe1c8rtherjaboh9/lec13_gen_intro.pdf?rlkey=vqx2mjujz2hc93eny55a761ij&e=1&st=mnagglkh&dl=0",
+      null,
+      "ai-study.xlsx / schedule!C29:F29"
+    ],
+    [
+      "S30",
+      "Generative Models: Diffusion and Flows",
+      "Lec 16",
+      "https://www.dropbox.com/scl/fi/aoaddpf7wjcv28xtbwe12/lec16_diffusion.pdf?rlkey=k9op9towe7u2d4k9q4n2wu1xz&e=1&st=g8zsdbui&dl=0",
+      null,
+      "ai-study.xlsx / schedule!C30:F30"
+    ],
+    [
+      "S31",
+      "Generalization",
+      "Lec 17",
+      "https://www.dropbox.com/scl/fi/pk81c0p4mk68lli60sikl/17_ood_2025.pdf?rlkey=4ddc1nkqwpuc74130pi2wuvpy&e=1&st=7ko1cc6p&dl=0",
+      null,
+      "ai-study.xlsx / schedule!C31:F31"
+    ],
+    [
+      "S32",
+      "Transfer Learning",
+      "Lec 18",
+      "https://www.dropbox.com/scl/fi/jfa2ampn4zj98txbn29r9/18_transfer_learning_2025.pdf?rlkey=chv4b0ujjpj8512emteus9kdl&e=1&st=p74qi6jn&dl=0",
+      null,
+      "ai-study.xlsx / schedule!C32:F32"
+    ],
+    [
+      "S33",
+      "DL Theory (optional)",
+      "Lec 3, Lec 7",
+      "https://www.dropbox.com/scl/fi/0uo7xhho5ws0bts6k9f5m/3_approximation_2025.pdf?rlkey=77t08souixt42rpny8v8e5sqc&e=1&st=kitgis2x&dl=0",
+      null,
+      "ai-study.xlsx / schedule!C33:F33"
+    ],
+    [
+      "S5",
+      "data sources",
+      "OXE, RoboCasa, Ego4D",
+      "https://robotics-transformer-x.github.io/",
+      null,
+      "ai-study.xlsx / schedule!C5:F5"
+    ],
+    [
+      "S6",
+      "manipulation",
+      "ALOHA, Diffusion Policy",
+      "https://arxiv.org/abs/2304.13705",
+      null,
+      "ai-study.xlsx / schedule!C6:F6"
+    ],
+    [
+      "S7",
+      "locomotion",
+      "RMA, perceptive locomotion",
+      "https://arxiv.org/abs/2107.04034",
+      null,
+      "ai-study.xlsx / schedule!C7:F7"
+    ],
+    [
+      "S8",
+      "navigation",
+      "Active Neural SLAM, ViNT",
+      "https://arxiv.org/abs/2004.05155",
+      null,
+      "ai-study.xlsx / schedule!C8:F8"
+    ],
+    [
+      "S9",
+      "humanoid",
+      "DeepMimic, OmniRetarget",
+      "https://arxiv.org/abs/1804.02717",
+      null,
+      "ai-study.xlsx / schedule!C9:F9"
+    ],
+    [
+      "S10",
+      "dexterous manipulation",
+      "Visual Dexterity, 3D-ViTac",
+      "https://arxiv.org/abs/2211.11744",
+      null,
+      "ai-study.xlsx / schedule!C10:F10"
+    ],
+    [
+      "S11",
+      "3D representation",
+      "NeRF, 3DGS",
+      "https://arxiv.org/abs/2003.08934",
+      null,
+      "ai-study.xlsx / schedule!C11:F11"
+    ],
+    [
+      "S12",
+      "3D reconstruction",
+      "DUSt3R, VGGT",
+      "https://arxiv.org/abs/2312.14132",
+      null,
+      "ai-study.xlsx / schedule!C12:F12"
+    ],
+    [
+      "S13",
+      "spatial reasoning",
+      "SpatialVLM, RoboPoint",
+      "https://arxiv.org/abs/2401.12168",
+      null,
+      "ai-study.xlsx / schedule!C13:F13"
+    ],
+    [
+      "S14",
+      "VLA",
+      "SayCan, OpenVLA, π0",
+      "https://arxiv.org/abs/2204.01691",
+      null,
+      "ai-study.xlsx / schedule!C14:F14"
+    ],
+    [
+      "S15",
+      "world model",
+      "DreamerV3, DreamDojo",
+      "https://arxiv.org/abs/2301.04104",
+      null,
+      "ai-study.xlsx / schedule!C15:F15"
+    ],
+    [
+      "S16",
+      "RL (optional)",
+      "PPO, SAC",
+      "https://arxiv.org/abs/1707.06347",
+      null,
+      "ai-study.xlsx / schedule!C16:F16"
+    ],
+    [
+      "S18",
+      "control (optional)",
+      "PETS, TD-MPC2",
+      "https://arxiv.org/abs/1805.12114",
+      null,
+      "ai-study.xlsx / schedule!C18:F18"
+    ],
+    [
+      "S17",
+      "sim-to-real (optional)",
+      "domain randomization, actuator network",
+      "https://arxiv.org/abs/1703.06907",
+      null,
+      "ai-study.xlsx / schedule!C17:F17"
+    ],
+    [
+      "S19",
+      "3D data structures (optional)",
+      "PointNet, VoxelNet, MeshCNN",
+      "https://arxiv.org/abs/1612.00593",
+      null,
+      "ai-study.xlsx / schedule!C19:F19"
+    ],
+    [
+      "R16",
+      "Stanford CS229",
+      "Machine Learning",
+      "http://cs229.stanford.edu/syllabus-autumn2018.html",
+      null,
+      "ai-study.xlsx / references!A16:D16"
+    ],
+    [
+      "R17",
+      "Berkeley CS188",
+      "Artificial Intelligence",
+      "https://inst.eecs.berkeley.edu/~cs188/fa18/index.html",
+      null,
+      "ai-study.xlsx / references!A17:D17"
+    ],
+    [
+      "R18",
+      "Stanford CS231n",
+      "Computer Vision",
+      "https://cs231n.github.io/",
+      null,
+      "ai-study.xlsx / references!A18:D18"
+    ],
+    [
+      "R19",
+      "Stanford CS224n",
+      "Natural Language Processing",
+      "http://web.stanford.edu/class/cs224n/",
+      null,
+      "ai-study.xlsx / references!A19:D19"
+    ],
+    [
+      "R20",
+      "Stanford CS224w",
+      "Machine Learning with Graphs",
+      "https://web.stanford.edu/class/cs224w/",
+      null,
+      "ai-study.xlsx / references!A20:D20"
+    ],
+    [
+      "R23",
+      "Berkeley CS294-158（원본 소속 표기 교정）",
+      "Unsupervised Learning",
+      "https://sites.google.com/view/berkeley-cs294-158-sp19/home",
+      null,
+      "ai-study.xlsx / references!A23:D23"
+    ],
+    [
+      "R24",
+      "Stanford CS330",
+      "Multi-Task and Meta Learning",
+      "https://cs330.stanford.edu/",
+      null,
+      "ai-study.xlsx / references!A24:D24"
+    ],
+    [
+      "R27",
+      "CMU 10-708",
+      "Probabilistic Graphical Models",
+      "https://sailinglab.github.io/pgm-spring-2019/",
+      null,
+      "ai-study.xlsx / references!A27:D27"
+    ],
+    [
+      "R28",
+      "Stanford CS236",
+      "Deep Generative Models",
+      "https://deepgenerativemodels.github.io/",
+      null,
+      "ai-study.xlsx / references!A28:D28"
+    ],
+    [
+      "R31",
+      "UCL David Silver",
+      "Reinforcement Learning",
+      "https://www.davidsilver.uk/teaching/",
+      null,
+      "ai-study.xlsx / references!A31:D31"
+    ],
+    [
+      "R32",
+      "Berkeley CS285",
+      "Deep Reinforcement Learning",
+      "https://rail.eecs.berkeley.edu/deeprlcourse/",
+      null,
+      "ai-study.xlsx / references!A32:D32"
+    ]
+  ],
+  "강의 활용법": [
+    [
+      "Stanford CS229",
+      "2025 Fall 기초 보충 → Summer 검증",
+      "선형회귀·로지스틱 회귀·gradient descent·확률/선형대수 복습·bias/variance",
+      "회귀와 분류의 목적함수를 직접 구현하고 데이터 분리·정규화 비교.",
+      "기초를 생략하지 않는다. 연구 질문에 맞춰 통계·평가 부분을 반복 사용.",
+      "https://cs229.stanford.edu/"
+    ],
+    [
+      "Stanford CS231n",
+      "2025 Fall 시각 모델 → Summer CNN",
+      "Python/NumPy tutorial·loss·optimization·backprop·CNN·visualization",
+      "작은 이미지 분류기와 backward 계산. 필터·특징 시각화.",
+      "전체 강의를 동시에 수강하기보다 현재 단원의 대응 노트·과제를 선택.",
+      "https://cs231n.github.io/"
+    ],
+    [
+      "Stanford CS224n",
+      "2025 Fall Transformer → 2026 Spring LLM",
+      "word vectors·neural networks·attention/Transformer·language modeling·generation",
+      "작은 attention·causal mask·언어모델 학습, 검색 평가.",
+      "최신 모델명보다 구조·학습·평가 이해에 사용. 논문은 별도로 비교.",
+      "https://web.stanford.edu/class/cs224n/"
+    ],
+    [
+      "MIT 6.7960",
+      "2026 Summer 주 교재",
+      "원본의 2025년 강의 PDF: backprop·grid/sequence·representation·generative·OOD·transfer",
+      "Summer 각 단원의 축소 구현과 ablation.",
+      "현재 홈페이지는 2026 Fall로 갱신됨. 원본 PDF 번호를 현재 강의 번호와 혼동하지 않는다.",
+      "https://deeplearning6-7960.github.io/"
+    ],
+    [
+      "Stanford CS236",
+      "Summer 생성모델 → Fall 세계 모델",
+      "latent variable·VAE·GAN·diffusion·normalizing flow",
+      "2차원 분포 또는 작은 이미지의 VAE/확산 실험.",
+      "큰 이미지 모델을 처음부터 학습하지 않는다. ELBO·확률 관점 보충.",
+      "https://deepgenerativemodels.github.io/"
+    ],
+    [
+      "Berkeley CS285",
+      "Summer 이동 준비 → Fall 필수",
+      "imitation learning·MDP·policy gradient·actor-critic·model-based RL·offline RL",
+      "BC→작은 PPO→동역학 예측과 계획 순서.",
+      "전체 과제는 장비·선수지식 확인 후 확장. 이론과 작은 실험을 먼저 연결.",
+      "https://rail.eecs.berkeley.edu/deeprlcourse/"
+    ],
+    [
+      "MIT Underactuated Robotics",
+      "Summer 제어 준비 → Fall 이동 심화",
+      "pendulum·cart-pole·LQR·trajectory optimization·rigid-body dynamics",
+      "PD/선형 제어 기준과 짧은 horizon 계획.",
+      "원본에 추가한 필수 보완. 학습 정책의 성능을 제어 기준과 비교할 때 사용.",
+      "https://underactuated.mit.edu/"
+    ],
+    [
+      "David Silver RL",
+      "CS285가 어려울 때",
+      "MDP·Bellman equation·dynamic programming·Monte Carlo·TD·policy gradient",
+      "작은 gridworld의 value iteration과 return 계산.",
+      "기초 개념을 이해한 뒤 CS285와 원 논문으로 복귀.",
+      "https://www.davidsilver.uk/teaching/"
+    ],
+    [
+      "Berkeley CS188",
+      "Spring agent / Fall navigation 보충",
+      "search·A*·MDP·planning",
+      "격자 지도 A*와 탐색 비용 비교.",
+      "모든 AI 문제가 신경망을 필요로 하지 않는다는 기준 방법 학습.",
+      "https://inst.eecs.berkeley.edu/~cs188/fa18/index.html"
+    ],
+    [
+      "Berkeley CS294-158",
+      "Summer 표현·생성 선택 심화",
+      "density estimation·autoregressive models·latent-variable learning·representation",
+      "작은 확률 모델의 likelihood 계산.",
+      "원본 Stanford CS294 표기는 링크 기준 Berkeley로 교정. 2019 자료임을 구분.",
+      "https://sites.google.com/view/berkeley-cs294-158-sp19/home"
+    ],
+    [
+      "Stanford CS330",
+      "Fall 적응 연구 확장",
+      "multi-task learning·meta-learning·few-shot adaptation",
+      "여러 질량 조건에서 학습하고 새 조건 적응 성능 비교.",
+      "RMA 등 적응 논문을 읽은 뒤 자신의 가설에 필요할 때 심화.",
+      "https://cs330.stanford.edu/"
+    ],
+    [
+      "Stanford CS224w",
+      "그래프·관계가 필요한 선택 연구",
+      "graph representation·message passing·GNN",
+      "관절 또는 객체 관계를 작은 그래프로 표현.",
+      "모든 Physical AI의 선수과목은 아니다. 그래프 기반 질문을 선택할 때 수행.",
+      "https://web.stanford.edu/class/cs224w/"
+    ],
+    [
+      "CMU 10-708",
+      "세계 모델·불확실성 선택 심화",
+      "probabilistic graphical models·inference·latent variables",
+      "조건부 독립 관계와 간단한 추론 계산.",
+      "확률 모델의 가정이 연구의 핵심일 때 추가.",
+      "https://sailinglab.github.io/pgm-spring-2019/"
+    ]
+  ]
+}
